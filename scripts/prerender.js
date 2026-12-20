@@ -151,6 +151,24 @@ export function prerenderPlugin() {
             /<meta\s+name="description"[^>]*>/,
             `<meta name="description" content="${page.description}">`
           )
+                    .replace(
+            '</head>',
+            `
+            <meta property="og:title" content="${page.title}">
+            <meta property="og:description" content="${page.description}">
+            <meta property="og:image" content="https://promptguia.vercel.app/img/og-promptguia.png">
+            ${currentPath === '/' ? `
+            <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "PromptGuia.es",
+              "url": "https://promptguia.vercel.app/"
+            }
+            </script>
+            ` : ''}
+            </head>`
+          )
       }
     }
   }
